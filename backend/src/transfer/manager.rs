@@ -1293,11 +1293,9 @@ impl TransferManager {
                     break;
                 }
 
-                let group_target_dir = if relative_parent.is_empty() {
-                    save_path.clone()
-                } else {
-                    format!("{}/{}", save_path.trim_end_matches('/'), relative_parent)
-                };
+               // 改后
+                let group_target_dir = save_path.trim_end_matches('/').to_string();
+
 
                 info!(
                     "转存批次 {}/{}: {} 个文件 -> {} (原始父目录={})",
